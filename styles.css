@@ -1,0 +1,342 @@
+/* CSS Grid Layout */
+.grid-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  grid-template-areas:
+    "nav"
+    "hero"
+    "speaker"
+    "details"
+    "venue"
+    "rsvp"
+    "footer";
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.event-nav {
+  grid-area: nav;
+}
+
+.hero {
+  grid-area: hero;
+}
+
+#speaker-section {
+  grid-area: speaker;
+}
+
+#details-heading {
+  grid-area: details;
+}
+
+#venue-section {
+  grid-area: venue;
+}
+
+#rsvp-section {
+  grid-area: rsvp;
+}
+
+footer {
+  grid-area: footer;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --secondary: #4f46e5;
+  --dark: #1e293b;
+  --light: #f8fafc;
+  --gray: #64748b;
+  --border: #e2e8f0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--dark);
+  background-color: #f1f5f9;
+  padding: 0;
+  margin: 0;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation */
+.event-nav {
+  position: sticky;
+  top: 0;
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.event-nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.event-nav a {
+  text-decoration: none;
+  color: var(--gray);
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.event-nav a:hover {
+  color: var(--primary);
+  background-color: rgba(37, 99, 235, 0.1);
+}
+
+/* Hero section */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.hero-left {
+  text-align: center;
+}
+
+.title {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.moving-box {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 30px;
+  margin-bottom: 1rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.tagline {
+  font-size: 1.25rem;
+  color: var(--gray);
+  margin-bottom: 1.5rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.tile-label {
+  font-size: 0.875rem;
+  color: var(--gray);
+  margin-bottom: 0.5rem;
+}
+
+.tile-value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Speaker section */
+#speaker-section {
+  text-align: center;
+  padding: 2rem;
+}
+
+#speaker-heading {
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+#speaker-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#speaker-section p {
+  color: var(--gray);
+}
+
+/* Event details */
+.meta-list {
+  list-style: none;
+  margin-top: 1.5rem;
+}
+
+.meta-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.meta-list li:last-child {
+  border-bottom: none;
+}
+
+.muted {
+  color: var(--gray);
+}
+
+/* Venue section */
+.venue-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.venue-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.venue-details h3 {
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+/* RSVP form */
+.rsvp-form {
+  padding: 2rem;
+}
+
+.form-row {
+  margin-bottom: 1.5rem;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.form-row textarea {
+  resize: vertical;
+}
+
+.actions {
+  text-align: center;
+}
+
+.btn {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn.primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn.primary:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--gray);
+  font-size: 0.875rem;
+}
+
+/* Responsive design */
+@media (min-width: 768px) {
+  .grid-container {
+    padding: 2rem;
+    gap: 2rem;
+  }
+  
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  
+  .hero-left {
+    text-align: left;
+  }
+  
+  .title {
+    font-size: 3rem;
+  }
+  
+  .venue-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "nav nav"
+      "hero hero"
+      "speaker details"
+      "venue venue"
+      "rsvp rsvp"
+      "footer footer";
+  }
+  
+  .hero {
+    padding: 3rem;
+  }
+}
